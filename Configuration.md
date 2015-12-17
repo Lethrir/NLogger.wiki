@@ -6,10 +6,12 @@ The following should be added to the configSections node:
 
 An nLogger config section can then be added.
 
-    <nLogger logLevel="Info">
+    <nLogger logLevel="Info" failIfUnauthorized="true">
     </nLogger>
 
 The logLevel is defined in the [LoggingLevel](/Lethrir/NLogger/blob/master/NLogger/NLogger/LoggingLevel.cs) enum.
+
+The failIfUnauthorized parameter is a boolean to indicate whether we should silently fail to log or throw an exception if there is a permissions issue trying to write to the log file.
 
 The nLogger section should contain a child node to dictate whether to log to the Windows Event Log or to file.
 
